@@ -6,3 +6,7 @@
 - Tools: uv, mise, pnpm
 - Later: MongoDB (maybe reviews), Fastify + Prisma (maybe notifications)
 - Database access: sync SQLAlchemy with Psycopg 3; load test later to evaluate async
+- IDs: UUIDv7
+- Saved addresses from the start; each order keeps its own copy
+- created_at and modified_at on every table
+- Later: audit table (PostgreSQL vs MongoDB) for products, inventory, orders, payments, users and seller/admin permissions
