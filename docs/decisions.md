@@ -10,3 +10,4 @@
 - Saved addresses from the start; each order keeps its own copy
 - created_at and modified_at on every table
 - Later: audit table (PostgreSQL vs MongoDB) for products, inventory, orders, payments, users and seller/admin permissions
+- Identity provider: Keycloak
