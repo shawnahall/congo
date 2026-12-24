@@ -1,5 +1,7 @@
 from collections.abc import Iterator
+from typing import Annotated
 
+from fastapi import Depends
 from sqlalchemy import URL, create_engine
 from sqlalchemy.orm import Session
 
@@ -19,3 +21,6 @@ engine = create_engine(url, pool_pre_ping=True)
 def get_db() -> Iterator[Session]:
     with Session(engine) as session:
         yield session
+
+
+DbSession = Annotated[Session, Depends(get_db)]

@@ -1,11 +1,11 @@
 import uuid
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
 from app.catalog.schemas import ProductOut
-from app.db import get_db
+from app.db import DbSession
 from app.models import Inventory, Product
 
 router = APIRouter(prefix="/products", tags=["catalog"])
@@ -28,9 +28,9 @@ def to_out(product: Product, stock: int) -> ProductOut:
 
 @router.get("")
 def list_products(
-    limit: int = Query(20, ge=1, le=100),
-    offset: int = Query(0, ge=0),
-    db: Session = Depends(get_db),
+    db: DbSession,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[ProductOut]:
     rows = db.execute(
         query.order_by(Product.name, Product.id).limit(limit).offset(offset)
@@ -39,7 +39,7 @@ def list_products(
 
 
 @router.get("/{product_id}")
-def get_product(product_id: uuid.UUID, db: Session = Depends(get_db)) -> ProductOut:
+def get_product(product_id: uuid.UUID, db: DbSession) -> ProductOut:
     row = db.execute(query.where(Product.id == product_id)).first()
     if row is None:
         raise HTTPException(status_code=404, detail="Product not found")

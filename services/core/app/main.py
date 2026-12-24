@@ -1,9 +1,8 @@
-from fastapi import Depends, FastAPI
+from fastapi import FastAPI
 from sqlalchemy import text
-from sqlalchemy.orm import Session
 
 from app.catalog.router import router as catalog_router
-from app.db import get_db
+from app.db import DbSession
 
 app = FastAPI(title="Congo Core API")
 app.include_router(catalog_router)
@@ -15,6 +14,6 @@ def health() -> dict[str, str]:
 
 
 @app.get("/health/db")
-def health_db(db: Session = Depends(get_db)) -> dict[str, str]:
+def health_db(db: DbSession) -> dict[str, str]:
     db.execute(text("SELECT 1"))
     return {"status": "ok"}
