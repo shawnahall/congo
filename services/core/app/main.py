@@ -2,9 +2,11 @@ from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.catalog.router import router as catalog_router
 from app.db import get_db
 
 app = FastAPI(title="Congo Core API")
+app.include_router(catalog_router)
 
 
 @app.get("/health")
