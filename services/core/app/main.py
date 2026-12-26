@@ -7,6 +7,7 @@ from app.cart.router import router as cart_router
 from app.catalog.router import router as catalog_router
 from app.config import settings
 from app.db import DbSession
+from app.orders.router import router as orders_router
 
 app = FastAPI(
     title="Congo Core API",
@@ -19,6 +20,7 @@ app = FastAPI(
 )
 app.include_router(auth_router)
 app.include_router(catalog_router)
+app.include_router(orders_router)
 app.include_router(cart_router)
 app.include_router(addresses_router)
 
