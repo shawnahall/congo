@@ -1,16 +1,22 @@
 from typing import Annotated, Any
 
 from fastapi import Depends, HTTPException
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import OAuth2AuthorizationCodeBearer
 from jwt import PyJWKClientConnectionError, PyJWTError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from app.auth.tokens import decode_access_token
+from app.config import settings
 from app.db import DbSession
 from app.models import User
 
-bearer = HTTPBearer(auto_error=False)
+oidc_url = f"{settings.keycloak_issuer}/protocol/openid-connect"
+bearer = OAuth2AuthorizationCodeBearer(
+    authorizationUrl=f"{oidc_url}/auth",
+    tokenUrl=f"{oidc_url}/token",
+    auto_error=False,
+)
 
 
 def unauthorized() -> HTTPException:
@@ -18,12 +24,12 @@ def unauthorized() -> HTTPException:
 
 
 def get_claims(
-    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+    token: Annotated[str | None, Depends(bearer)],
 ) -> dict[str, Any]:
-    if credentials is None:
+    if token is None:
         raise unauthorized()
     try:
-        return decode_access_token(credentials.credentials)
+        return decode_access_token(token)
     except PyJWKClientConnectionError:
         raise HTTPException(503, "Login service unavailable") from None
     except PyJWTError:

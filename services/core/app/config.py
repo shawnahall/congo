@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     keycloak_url: str = "http://localhost:8080"
     keycloak_realm: str = "congo"
     keycloak_audience: str = "congo-api"
+    docs_enabled: bool = False
 
     @property
     def keycloak_issuer(self) -> str:
