@@ -70,11 +70,15 @@ class Product(IdMixin, TimestampMixin, Base):
 
 class Inventory(TimestampMixin, Base):
     __tablename__ = "inventory"
-    __table_args__ = (CheckConstraint("quantity >= 0", name="quantity"),)
+    __table_args__ = (
+        CheckConstraint("quantity >= 0", name="quantity"),
+        CheckConstraint("reserved >= 0 AND reserved <= quantity", name="reserved"),
+    )
     product_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("products.id"), primary_key=True
     )
     quantity: Mapped[int]
+    reserved: Mapped[int] = mapped_column(server_default="0")
 
 
 class Cart(IdMixin, TimestampMixin, Base):
@@ -95,7 +99,10 @@ class CartItem(IdMixin, TimestampMixin, Base):
 
 class Order(IdMixin, TimestampMixin, AddressMixin, Base):
     __tablename__ = "orders"
+    __table_args__ = (UniqueConstraint("user_id", "idempotency_key"),)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    idempotency_key: Mapped[uuid.UUID]
+    request_hash: Mapped[str] = mapped_column(String(64))
     status: Mapped[str] = mapped_column(String(20))
     total_cents: Mapped[int]
 

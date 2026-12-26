@@ -10,7 +10,7 @@ from app.models import Inventory, Product
 
 router = APIRouter(prefix="/products", tags=["catalog"])
 
-query = select(Product, Inventory.quantity).join(
+query = select(Product, Inventory.quantity - Inventory.reserved).join(
     Inventory, Inventory.product_id == Product.id
 )
 

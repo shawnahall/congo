@@ -15,7 +15,11 @@ router = APIRouter(prefix="/cart", tags=["cart"])
 
 def build_cart(db: Session, user_id: uuid.UUID) -> CartOut:
     rows = db.execute(
-        select(CartItem.quantity, Product, Inventory.quantity.label("stock"))
+        select(
+            CartItem.quantity,
+            Product,
+            (Inventory.quantity - Inventory.reserved).label("stock"),
+        )
         .join(Cart, Cart.id == CartItem.cart_id)
         .join(Product, Product.id == CartItem.product_id)
         .join(Inventory, Inventory.product_id == Product.id)
@@ -46,7 +50,9 @@ def set_item(
     product_id: uuid.UUID, body: CartItemIn, user: CurrentUser, db: DbSession
 ) -> CartOut:
     stock = db.scalar(
-        select(Inventory.quantity).where(Inventory.product_id == product_id)
+        select(Inventory.quantity - Inventory.reserved).where(
+            Inventory.product_id == product_id
+        )
     )
     if stock is None:
         raise HTTPException(404, "Product not found")

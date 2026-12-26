@@ -19,3 +19,11 @@
 - **API docs login:** a dev-only public client, `congo-docs`. Docs are off unless `DOCS_ENABLED=true`.
 - **Realm config:** console partial export, imported at startup. Existing realms aren't updated. Revisit configuration as code when adding test and prod.
 - **Environments:** dev, test and prod, each with its own Keycloak and databases, added after phase 3.
+
+## Checkout
+- **Stock:** carts don't reserve. Placing an order reserves units, canceling releases them and shipping deducts them.
+- **Retries:** an idempotency key plus a request fingerprint.
+- **Declined payment:** saved as `payment_failed`, nothing reserved, cart kept.
+- **Payment timing:** immediate for now. **Phase 5:** pending payments with a callback through a message broker.
+- **Cards:** test numbers only; store the last 4 digits.
+- **Shipping and canceling:** cancel endpoint and a command-line ship script.
