@@ -50,8 +50,8 @@ class AddressMixin:
 class User(IdMixin, TimestampMixin, Base):
     __tablename__ = "users"
     email: Mapped[str] = mapped_column(String(320), unique=True)
-    hashed_password: Mapped[str] = mapped_column(String(255))
-    name: Mapped[str] = mapped_column(String(100))
+    keycloak_sub: Mapped[str] = mapped_column(String(255), unique=True)
+    name: Mapped[str] = mapped_column(String(255))
 
 
 class Address(IdMixin, TimestampMixin, AddressMixin, Base):
