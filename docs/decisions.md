@@ -11,3 +11,11 @@
 - created_at and modified_at on every table
 - Later: audit table (PostgreSQL vs MongoDB) for products, inventory, orders, payments, users and seller/admin permissions
 - Identity provider: Keycloak
+
+## Authentication
+- **Token verification:** FastAPI verifies tokens locally with PyJWT. Revoked tokens work until they expire. Alternatives: joserfc, Authlib, introspection.
+- **User link:** `users.keycloak_sub` maps to our own `users.id`, so foreign keys don't depend on Keycloak.
+- **Email:** stays unique. A re-created Keycloak account with the same email is rejected, not relinked.
+- **API docs login:** a dev-only public client, `congo-docs`. Docs are off unless `DOCS_ENABLED=true`.
+- **Realm config:** console partial export, imported at startup. Existing realms aren't updated. Revisit configuration as code when adding test and prod.
+- **Environments:** dev, test and prod, each with its own Keycloak and databases, added after phase 3.
