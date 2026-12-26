@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from sqlalchemy import text
 
+from app.addresses.router import router as addresses_router
 from app.auth.router import router as auth_router
 from app.cart.router import router as cart_router
 from app.catalog.router import router as catalog_router
@@ -16,9 +17,10 @@ app = FastAPI(
         "scopes": "openid profile email",
     },
 )
-app.include_router(catalog_router)
 app.include_router(auth_router)
+app.include_router(catalog_router)
 app.include_router(cart_router)
+app.include_router(addresses_router)
 
 
 @app.get("/health")
