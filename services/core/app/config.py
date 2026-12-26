@@ -13,6 +13,17 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_host: str = "localhost"
     postgres_port: int = 5432
+    keycloak_url: str = "http://localhost:8080"
+    keycloak_realm: str = "congo"
+    keycloak_audience: str = "congo-api"
+
+    @property
+    def keycloak_issuer(self) -> str:
+        return f"{self.keycloak_url}/realms/{self.keycloak_realm}"
+
+    @property
+    def keycloak_jwks_url(self) -> str:
+        return f"{self.keycloak_issuer}/protocol/openid-connect/certs"
 
 
 settings = Settings()
