@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.auth.router import router as auth_router
+from app.cart.router import router as cart_router
 from app.catalog.router import router as catalog_router
 from app.config import settings
 from app.db import DbSession
@@ -17,6 +18,7 @@ app = FastAPI(
 )
 app.include_router(catalog_router)
 app.include_router(auth_router)
+app.include_router(cart_router)
 
 
 @app.get("/health")
