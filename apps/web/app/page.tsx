@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { env, getSession } from "@/lib/auth";
+import Link from "next/link"
 
 async function Account() {
   const { accessToken } = await getSession();
@@ -27,6 +28,7 @@ export default function Home() {
   return (
     <main className="space-y-4 p-8">
       <h1 className="text-2xl font-bold">Congo</h1>
+      <Link href="/products" className="underline">Browse products</Link>
       <Suspense fallback={<p>Loading…</p>}>
         <Account />
       </Suspense>
