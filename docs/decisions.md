@@ -27,3 +27,8 @@
 - **Payment timing:** immediate for now. **Phase 5:** pending payments with a callback through a message broker.
 - **Cards:** test numbers only; store the last 4 digits.
 - **Shipping and canceling:** cancel endpoint and a command-line ship script.
+
+## Frontend (2026-12-27)
+- User-facing applications live in `apps/`; backend services live in `services/`.
+- `apps/web`: Next.js (App Router), TypeScript, Tailwind, ESLint, pnpm.
+- Auth: `openid-client` + `iron-session`, tokens handled server-side (BFF).
